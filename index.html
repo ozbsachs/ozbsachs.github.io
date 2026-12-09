@@ -51,7 +51,7 @@ footer{color:var(--mute);font-size:13px;padding:64px 0 40px}
   <header>
     <div class="k">ozbsachs.github.io</div>
     <h1>Everything hosted here.</h1>
-    <p>One studio site and every slot play page. All games run on play money with no cash value.</p>
+    <p>Our studio site and the play page of every finished slot. Play money only, no cash value.</p>
   </header>
 
   <a class="feature" href="hooligans/">
@@ -59,14 +59,14 @@ footer{color:var(--mute);font-size:13px;padding:64px 0 40px}
     <div class="body">
       <div class="k">Studio site</div>
       <h2>Hooligans Studios</h2>
-      <p>Our slot studio. FRIES live on Engine, the next drops, how we build, and demos of every game at 100,000.</p>
+      <p>Our slot studio. FRIES live on Engine, the next drops, how we build, and demos of every finished game at 100,000.</p>
       <span class="go">Open the site</span>
     </div>
   </a>
 
   <section>
     <div class="k">Play pages</div>
-    <h2>Slots</h2>
+    <h2>Finished slots</h2>
     <div class="grid" id="grid"></div>
   </section>
 
@@ -77,12 +77,6 @@ footer{color:var(--mute);font-size:13px;padding:64px 0 40px}
 const SITES = [
   ['fries-in-the-bag', 'FRIES', 'Live on Engine. Hank, baskets and Bag Or Nothing.', '#f2b632'],
   ['times-up', "Time's Up", 'Petrik the White Rabbit and his stopwatch wilds.', '#3fb7a6'],
-  ['1percent', 'The 1 Percent', 'He sleeps through every win.', '#d9a441'],
-  ['afterhours', 'AFTERHOURS', 'Miami at 4am. Every fourth tumble hits The Drop.', '#ff3fa4'],
-  ['hubris', 'HUBRIS', 'Icarus, the sun and the sea. Early build.', '#e0672b'],
-  ['mango-surf-v3', 'Mango Surf v3', 'The beach slot in its newer look.', '#ff9a1f'],
-  ['mango-surf', 'Mango Surf', 'The first version of our first slot.', '#ffb347'],
-  ['sk8-sesh', 'Sk8 Sesh', 'Where it started. A skate park slot.', '#ff4fb0'],
 ];
 document.getElementById('grid').innerHTML = SITES.map(([repo, name, line, glow]) => `
   <a class="card" href="${repo}/" style="--glow:${glow}">
