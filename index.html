@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ozbsachs</title>
+<meta name="description" content="Every site hosted here: Hooligans Studios and its slot play pages.">
+<meta name="theme-color" content="#0b0b0c">
+<link rel="icon" href="img/icon.png">
+<style>
+@font-face{font-family:Mont;src:url(img/Montserrat-800-latin.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:Atk;src:url(img/AtkinsonHyperlegible-400.woff2) format("woff2");font-weight:400;font-display:swap}
+:root{--ink:#0b0b0c;--ink2:#141416;--line:#26262a;--paper:#f4f1ea;--mute:#9a978f;--hot:#ffd23f}
+*{box-sizing:border-box;margin:0}
+body{background:var(--ink);color:var(--paper);font:400 16px/1.5 Atk,system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+h1,h2,h3,.k{font-family:Mont,system-ui,sans-serif;font-weight:800}
+.k{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
+header{padding:72px 0 40px}
+header h1{font-size:clamp(34px,5vw,56px);letter-spacing:-.01em;margin-top:10px}
+header p{color:var(--mute);margin-top:10px;max-width:520px}
+
+.feature{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:0;border-radius:18px;overflow:hidden;background:var(--ink2);box-shadow:0 0 0 1px var(--line);transition:transform .2s,box-shadow .2s}
+.feature:hover{transform:translateY(-3px);box-shadow:0 0 0 1px var(--hot),0 24px 60px -24px rgba(255,210,63,.35)}
+.feature .logo{background:#000;display:grid;place-items:center;padding:48px 32px;height:100%}
+.feature .logo img{width:min(420px,100%)}
+.feature .body{padding:32px}
+.feature h2{font-size:30px;margin:8px 0 10px}
+.feature p{color:#cfcbc2}
+.go{display:inline-block;margin-top:18px;padding:13px 22px;border-radius:999px;background:var(--hot);color:#141210;font:800 12px/1 Mont,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+
+section{padding:56px 0 0}
+section h2{font-size:28px;margin:8px 0 22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.card{background:var(--ink2);border-radius:16px;overflow:hidden;box-shadow:0 0 0 1px var(--line);transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 0 0 1px var(--glow),0 20px 50px -20px var(--glow)}
+.card .art{aspect-ratio:16/9;overflow:hidden;background:#000}
+.card .art img{width:100%;height:100%;object-fit:cover}
+.card .body{padding:16px 18px 18px}
+.card h3{font-size:19px}
+.card p{color:var(--mute);font-size:14px;margin-top:4px}
+.card .url{font:800 11px/1 Mont,sans-serif;letter-spacing:.08em;color:var(--glow);margin-top:12px;display:block}
+footer{color:var(--mute);font-size:13px;padding:64px 0 40px}
+@media (max-width:760px){.feature{grid-template-columns:1fr}.feature .logo{padding:36px 24px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="k">ozbsachs.github.io</div>
+    <h1>Everything hosted here.</h1>
+    <p>One studio site and every slot play page. All games run on play money with no cash value.</p>
+  </header>
+
+  <a class="feature" href="hooligans/">
+    <div class="logo"><img src="img/hooligans-studios-stacked-white.svg" alt="Hooligans Studios" width="420" height="142"></div>
+    <div class="body">
+      <div class="k">Studio site</div>
+      <h2>Hooligans Studios</h2>
+      <p>Our slot studio. FRIES live on Stake, the next drops, how we build, and demos of every game at 100,000.</p>
+      <span class="go">Open the site</span>
+    </div>
+  </a>
+
+  <section>
+    <div class="k">Play pages</div>
+    <h2>Slots</h2>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <footer>Built by Hooligans Studios. 18+. Play money only.</footer>
+</div>
+<script>
+// Add a site: one line here plus a 960x540 picture in img/<repo>.webp
+const SITES = [
+  ['fries-in-the-bag', 'FRIES', 'Live on Stake. Hank, baskets and Bag Or Nothing.', '#f2b632'],
+  ['times-up', "Time's Up", 'Petrik the White Rabbit and his stopwatch wilds.', '#3fb7a6'],
+  ['1percent', 'The 1 Percent', 'He sleeps through every win.', '#d9a441'],
+  ['afterhours', 'AFTERHOURS', 'Miami at 4am. Every fourth tumble hits The Drop.', '#ff3fa4'],
+  ['hubris', 'HUBRIS', 'Icarus, the sun and the sea. Early build.', '#e0672b'],
+  ['mango-surf-v3', 'Mango Surf v3', 'The beach slot in its newer look.', '#ff9a1f'],
+  ['mango-surf', 'Mango Surf', 'The first version of our first slot.', '#ffb347'],
+  ['sk8-sesh', 'Sk8 Sesh', 'Where it started. A skate park slot.', '#ff4fb0'],
+];
+document.getElementById('grid').innerHTML = SITES.map(([repo, name, line, glow]) => `
+  <a class="card" href="${repo}/" style="--glow:${glow}">
+    <div class="art"><img src="img/${repo}.webp" alt="${name}" loading="lazy" width="960" height="540"></div>
+    <div class="body"><h3>${name}</h3><p>${line}</p><span class="url">/${repo}</span></div>
+  </a>`).join('');
+</script>
+</body>
+</html>
